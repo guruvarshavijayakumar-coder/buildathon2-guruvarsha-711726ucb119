@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Buildathon Guestbook</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #234e70;
+            text-align: center;
+        }
+
+        h2 {
+            color: #234e70;
+            margin-top: 30px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .message {
+            background-color: #eff6ff;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📖 Buildathon Guestbook</h1>
+
+        <p>
+            <a href="/about">About</a> ·
+            <a href="/hello/Buildathon">Say hello</a>
+        </p>
+
+        <form action="/sign" method="post">
+
+            <input type="text" name="name" placeholder="Your name" required>
+
+            <textarea name="message" placeholder="Write something nice..." required></textarea>
+
+            <button type="submit">
+                Sign the guestbook
+            </button>
+
+        </form>
+
+        <h2>Messages ({{ messages|length }})</h2>
+
+        {% if messages|length > 3 %}
+        <p>🔥 Popular!</p>
+        {% endif %}
+
+        {% for m in messages|reverse %}
+
+        <div class="message">
+            <strong>{{ m.name }}</strong>:
+            {{ m.message }}
+        </div>
+
+        {% else %}
+
+        <p>No messages yet. Be the first!</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
